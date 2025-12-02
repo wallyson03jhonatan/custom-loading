@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animação SVG</title>
+
+    <style>
+      .animation-wrapper {
+        position: relative;
+        width: 800px;
+        height: 200px;
+        margin: 40px auto;
+      }
+
+      svg {
+        width: 800px;
+        height: 200px;
+      }
+
+      .bike {
+        width: 70px;
+        height: 70px;
+        position: absolute;
+        top: 5px;
+
+        /* Cartoon bike image */
+        background-image: url("https://t4.ftcdn.net/jpg/00/61/32/99/360_F_61329909_kvaTb0Crk7lTSM27Pm3nVZEcMTRToeXP.jpg");
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        offset-path: url(#visible-wave);
+        offset-rotate: auto;
+        offset-distance: 100%;
+        animation: ride-along-path 3s linear infinite;
+      }
+
+      @keyframes ride-along-path {
+        to {
+          offset-distance: 0%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animation-wrapper">
+      <svg class="path-container" viewBox="0 0 800 200">
+        <path
+          id="visible-wave"
+          d="M0,100 C150,0 250,200 400,100 S650,0 800,100"
+          stroke="#4aa3ff"
+          stroke-width="4"
+          fill="none"
+        />
+      </svg>
+
+      <div class="bike"></div>
+    </div>
+  </body>
+</html>
